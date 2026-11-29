@@ -1,0 +1,34 @@
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-listing-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.post-listing-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-listing-container {
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.individual-listing-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.individual-listing-container > label {
+    font-weight: bold;
+}
+
