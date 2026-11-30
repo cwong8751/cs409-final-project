@@ -4,6 +4,7 @@ import PostListingPage from './PostListing';
 import TopBar from './TopBar';
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import PostSuccessPage from './PostSuccess';
+import ListingDetailPage from './ListingDetail';
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Routes>
           <Route path="/post" element={<PostListingPage />} />
           <Route path="/postsuccess" element={<PostSuccessPage />} />
+          <Route path="/listingdetail" element={<ListingDetailPage />} />
       </Routes>
     </BrowserRouter>
   );
