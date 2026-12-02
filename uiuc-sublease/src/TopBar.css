@@ -24,3 +24,27 @@ li:first-of-type {
     margin-right: auto;
 }
 
+.topbar-container ul {
+  gap: 12px;
+}
+
+.topbar-container li {
+  font-size: 14px;
+}
+
+.topbar-container button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.topbar-container button:hover {
+  color: #13294b;
+  text-decoration: underline;
+}
