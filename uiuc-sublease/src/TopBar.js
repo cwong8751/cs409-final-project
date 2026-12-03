@@ -1,5 +1,6 @@
 import React from "react";
 import './TopBar.css';
+import {Link} from 'react-router-dom'
 
 function TopBar() {
     return (
@@ -10,7 +11,7 @@ function TopBar() {
                     <li>Search</li>
                     <li>Browse</li>
                     <li>Saved</li>
-                    <li>Post</li>
+                    <li><Link to="/post">Post</Link></li>
                     <li>Messages</li>
                 </ul>
             </nav>
