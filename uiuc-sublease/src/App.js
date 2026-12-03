@@ -13,7 +13,7 @@ function App() {
       <Routes>
           <Route path="/post" element={<PostListingPage />} />
           <Route path="/postsuccess" element={<PostSuccessPage />} />
-          <Route path="/listingdetail" element={<ListingDetailPage />} />
+          <Route path="/listingdetail/:id" element={<ListingDetailPage />} />
       </Routes>
     </BrowserRouter>
   );

@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import './PostListing.css';
+import { useNavigate } from "react-router-dom";
 
 function PostListingPage() {
     const [title, setTitle] = useState("");
@@ -12,6 +13,9 @@ function PostListingPage() {
     const [monthlyRent, setMonthlyRent] = useState(0);
     const [availabilityTo, setAvailabilityTo] = useState();
     const [availabilityFrom, setAvailabilityFrom] = useState();
+    const [images, setImages] = useState([]);
+
+    const navigate = useNavigate();
 
     // create new listing 
     async function createNewListing(e) {
@@ -20,28 +24,40 @@ function PostListingPage() {
         // TODO: check if user is logged in 
 
         // error check 
-        if(title == "" || description == "" || location == "" || squareFeet == "" || availabilityFrom == null || availabilityFrom == null) {
+        if (title === "" || description === "" || location === "" || squareFeet === "" || availabilityFrom === null || availabilityTo === null) {
             alert("title, description, location, apartment size, availability information is empty!");
             return;
         }
 
-        // build json objection 
-        const newListingObject = {title: title, description: description, location: location, squareFeet: squareFeet, availabilityFrom: availabilityFrom, availabilityTo: availabilityTo
-            , rooms: rooms, toilets: toilets, monthlyRent: monthlyRent
-        };
+        // build json object
+        const formData = new FormData();
+        formData.append("lister", "6b11daa5f414649b3d54cb1a"); // TODO: change when auth comes in. this is a temporary generated id. 
+        formData.append("title", title);
+        formData.append("description", description);
+        formData.append("address", location);
+        formData.append("bedrooms", rooms);
+        formData.append("bathrooms", toilets);
+        formData.append("squareFeet", squareFeet);
+        formData.append("monthlyRent", monthlyRent);
+        formData.append("availableFrom", availabilityFrom);
+        formData.append("availableTo", availabilityTo);
+        images.forEach((file) => formData.append("images", file));
 
         // call api 
         try {
-            const result = await fetch("http://localhost:5000/api/listings", {
+            const result = await fetch("http://localhost:5001/api/listings", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(newListingObject),
+                body: formData,
             });
 
             if (!result.ok) {
+                const data = await result.json();
+                console.log(data);
                 alert("server error: " + result.status);
+            }
+            else {
+                alert("Listing posted!");
+                navigate("/");
             }
         }
         catch (error) {
@@ -98,7 +114,16 @@ function PostListingPage() {
                     </div>
 
                     <div>
-                        <input type="file"></input>
+                        <input type="file" accept="image/*" multiple onChange={(e) => {
+                            const files = Array.from(e.target.files);
+                            if (files.length > 9) {
+                                alert("you can only upload 9 pictures per listing");
+                                e.target.value = "";
+                                setImages([]);
+                                return;
+                            }
+                            setImages(files);
+                        }}></input>
                     </div>
                 </div>
 

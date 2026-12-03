@@ -53,24 +53,20 @@ const ListingSchema = new Schema(
       type: Number,
       min: 0,
     },
-    // address: {
-    //   street: { type: String, required: true, trim: true },
-    //   unit: { type: String, trim: true },
-    //   city: { type: String, required: true, trim: true },
-    //   state: { type: String, required: true, trim: true },
-    //   zipCode: { type: String, required: true, trim: true },
-    // },
-    // for now, address is a string. 
     address: {
       type: String,
       required: true 
     },
-    images: [
-      {
+    images: {
+      type: [
+        {
         url: { type: String, required: true },
+        publicId: {type: String, required: true},
         caption: { type: String, default: '' },
       },
-    ],
+      ],
+      validate: [(arr) => arr.length <= 9, 'Maximum 9 images per listing'],
+    },
     status: {
       type: String,
       enum: ['active', 'pending', 'rented', 'archived'],
