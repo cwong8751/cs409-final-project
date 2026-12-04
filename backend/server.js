@@ -6,6 +6,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const messageRoutes = require('./routes/messages');
 const requireAuth = require('./middleware/auth');
+const savedRoutes = require('./routes/saved');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -13,6 +14,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/messages', requireAuth, messageRoutes);
+app.use('/api/saved', requireAuth, savedRoutes);
 
 async function startServer() {
   try {
