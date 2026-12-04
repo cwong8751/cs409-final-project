@@ -5,6 +5,7 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/auth');
 const messageRoutes = require('./routes/messages');
+const listingRoutes = require('./routes/listings');
 const requireAuth = require('./middleware/auth');
 
 const app = express();
@@ -13,6 +14,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/messages', requireAuth, messageRoutes);
+app.use('/api/listings', listingRoutes); // public: anyone can browse/search
 
 async function startServer() {
   try {

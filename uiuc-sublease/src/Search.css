@@ -1,0 +1,29 @@
+.search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #13294b;
+}
+
+.search-input {
+    width: 400px;
+    margin-bottom: 20px;
+    color: #13294b;
+}
+
+.search-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    color: #13294b;
+}
+
+.search-card {
+    border: 2px solid #13294b;;
+    border-radius: 16px;
+    padding: 12px;
+    width: 220px;
+    color: #13294b;
+}
