@@ -2,57 +2,124 @@ import React from "react";
 import { useState } from "react";
 import './PostListing.css';
 
-function PostListingPage() {
+function PostListingPage({ onNavigate }) {
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [location, setLocation] = useState("");
+    const [rooms, setRooms] = useState(0);
+    const [toilets, setToilets] = useState(0);
+    const [squareFeet, setSquareFeet] = useState(0);
+    const [monthlyRent, setMonthlyRent] = useState(0);
+    const [availabilityTo, setAvailabilityTo] = useState();
+    const [availabilityFrom, setAvailabilityFrom] = useState();
+    const [images, setImages] = useState([]);
+
+    // create new listing 
+    async function createNewListing(e) {
+        e.preventDefault();
+
+        // TODO: check if user is logged in 
+
+        // error check 
+        if (title === "" || description === "" || location === "" || squareFeet === "" || availabilityFrom === null || availabilityTo === null) {
+            alert("title, description, location, apartment size, availability information is empty!");
+            return;
+        }
+
+        // build json object
+        const formData = new FormData();
+        formData.append("lister", "6b11daa5f414649b3d54cb1a"); // TODO: change when auth comes in. this is a temporary generated id. 
+        formData.append("title", title);
+        formData.append("description", description);
+        formData.append("address", location);
+        formData.append("bedrooms", rooms);
+        formData.append("bathrooms", toilets);
+        formData.append("squareFeet", squareFeet);
+        formData.append("monthlyRent", monthlyRent);
+        formData.append("availableFrom", availabilityFrom);
+        formData.append("availableTo", availabilityTo);
+        images.forEach((file) => formData.append("images", file));
+
+        // call api 
+        try {
+            const result = await fetch("http://localhost:5001/api/listings", {
+                method: "POST",
+                body: formData,
+            });
+
+            if (!result.ok) {
+                const data = await result.json();
+                console.log(data);
+                alert("server error: " + result.status);
+            }
+            else {
+                onNavigate('post-success');
+            }
+        }
+        catch (error) {
+            alert("failed to post your listing: " + error);
+        }
+    }
+
     return (
         <div className="post-listing-container">
-            <form >
+            <form onSubmit={createNewListing}>
                 <div className="post-listing-form">
                     <div className="post-listing-left">
                         <div className="individual-listing-container">
                             <label>Sublease Title</label>
-                            <input type="text" placeholder="e.g. Garden View Apartments"></input>
+                            <input required value={title} onChange={(e) => setTitle(e.target.value)} type="text" placeholder="e.g. Garden View Apartments"></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Sublease description</label>
-                            <input type="text" placeholder="Describe the space."></input>
+                            <input required type="text" placeholder="Describe the space." value={description} onChange={(e) => setDescription(e.target.value)} ></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Location</label>
-                            <input type="text" placeholder="Street addresss or neighborhood"></input>
+                            <input required type="text" placeholder="Street addresss or neighborhood" value={location} onChange={(e) => setLocation(e.target.value)}></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Number of rooms</label>
-                            <input type="select"></input>
+                            <input type="select" value={rooms} onChange={(e) => setRooms(e.target.value)}></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Number of Toilets</label>
-                            <input type="select"></input>
+                            <input type="select" value={toilets} onChange={(e) => setToilets(e.target.value)}></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Square feet</label>
-                            <input type="number"></input>
+                            <input required type="number" value={squareFeet} onChange={(e) => setSquareFeet(e.target.value)}></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Monthly rent</label>
-                            <input type="number"></input>
+                            <input required type="number" value={monthlyRent} onChange={(e) => setMonthlyRent(e.target.value)}></input>
                         </div>
 
                         <div className="individual-listing-container">
                             <label>Availability</label>
-                            <input type="datetime-local"></input>
-                            <input type="datetime-local"></input>
+                            <input required type="datetime-local" value={availabilityFrom} onChange={(e) => setAvailabilityFrom(e.target.value)}></input>
+                            <input required type="datetime-local" value={availabilityTo} onChange={(e) => setAvailabilityTo(e.target.value)}></input>
                         </div>
 
                     </div>
 
                     <div>
-                        <input type="file"></input>
+                        <input type="file" accept="image/*" multiple onChange={(e) => {
+                            const files = Array.from(e.target.files);
+                            if (files.length > 9) {
+                                alert("you can only upload 9 pictures per listing");
+                                e.target.value = "";
+                                setImages([]);
+                                return;
+                            }
+                            setImages(files);
+                        }}></input>
                     </div>
                 </div>
 

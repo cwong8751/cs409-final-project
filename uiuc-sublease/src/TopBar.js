@@ -21,7 +21,11 @@ function TopBar({ onNavigate }) {
                             Saved
                         </button>
                     </li>
-                    <li>Post</li>
+                    <li>
+                        <button type="button" onClick={() => onNavigate('post')}>
+                            Post
+                        </button>
+                    </li>
                     <li>Messages</li>
 
                     {user ? (
