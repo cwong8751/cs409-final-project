@@ -3,14 +3,18 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 
+// register api routes
+const listingRoutes = require("./routes/Listings");
 const authRoutes = require('./routes/auth');
 const messageRoutes = require('./routes/messages');
 const requireAuth = require('./middleware/auth');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+// run on 5001 for mac due to airtunes hijacking port 5000
+const PORT = process.env.PORT || 5001;
 app.use(cors());
 app.use(express.json());
+app.use("/api/listings", listingRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/messages', requireAuth, messageRoutes);
 

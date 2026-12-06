@@ -3,6 +3,7 @@ const { Schema } = mongoose;
 
 const ListingSchema = new Schema(
   {
+    // mongoose generates a default _id field of type ObjectId. 
     lister: {
       type: Schema.Types.ObjectId,
       ref: 'User',
@@ -20,23 +21,11 @@ const ListingSchema = new Schema(
       required: [true, 'Description is required'],
       maxlength: 3000,
     },
-    propertyType: {
-      type: String,
-      enum: ['apartment', 'house', 'studio', 'shared_room', 'sublease'],
-      required: true,
-    },
-
-
     monthlyRent: {
       type: Number,
       required: true,
       min: 0,
       index: true,
-    },
-    securityDeposit: {
-      type: Number,
-      default: 0,
-      min: 0,
     },
     utilitiesIncluded: {
       type: Boolean,
@@ -46,12 +35,10 @@ const ListingSchema = new Schema(
       type: Date,
       required: true,
     },
-    leaseTermMonths: {
-      type: Number,
-      min: 1,
-      default: 12,
-    },
-
+    availableTo: {
+      type: Date,
+      required: true
+    }, 
     bedrooms: {
       type: Number,
       required: true,
@@ -62,73 +49,35 @@ const ListingSchema = new Schema(
       required: true,
       min: 0.5,
     },
-    maxTenants: {
-      type: Number,
-      required: true,
-      min: 1,
-      index: true,
-    },
     squareFeet: {
       type: Number,
       min: 0,
     },
-
-
     address: {
-      street: { type: String, required: true, trim: true },
-      unit: { type: String, trim: true },
-      city: { type: String, required: true, trim: true },
-      state: { type: String, required: true, trim: true },
-      zipCode: { type: String, required: true, trim: true },
+      type: String,
+      required: true 
     },
-
-    location: {
-      type: {
-        type: String,
-        enum: ['Point'],
-        default: 'Point',
-      },
-      coordinates: {
-        type: [Number],
-        required: true,
-      },
-    },
-    
-    distanceFromCampus: {
-      type: Number,
-      required: true,
-      min: 0,
-      index: true,
-    },
-
-
-    amenities: [
-      {
-        type: String,
-        trim: true,
-      },
-    ],
-    petFriendly: {
-      type: Boolean,
-      default: false,
-    },
-    furnished: {
-      type: Boolean,
-      default: false,
-    },
-    images: [
-      {
+    images: {
+      type: [
+        {
         url: { type: String, required: true },
+        publicId: {type: String, required: true},
         caption: { type: String, default: '' },
       },
-    ],
-
+      ],
+      validate: [(arr) => arr.length <= 9, 'Maximum 9 images per listing'],
+    },
     status: {
       type: String,
       enum: ['active', 'pending', 'rented', 'archived'],
       default: 'active',
       index: true,
     },
+    permalink: {
+      type: String,
+      default: null,
+      required: false 
+    }
   },
   { timestamps: true }
 );

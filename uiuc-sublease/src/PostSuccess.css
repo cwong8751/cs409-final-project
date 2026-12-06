@@ -1,0 +1,49 @@
+.post-succeed-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+.share-listing-container {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.share-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.share-icon-border {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    border: 2px solid #E1E3E7;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px; /* icon size */ 
+}
+
+.share-item p {
+    margin: 0;
+    color: #5A6372;
+    font-weight: normal;
+}
+
+button {
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin-bottom: 30px;
+}
