@@ -15,7 +15,7 @@ function ListingDetailPage({ listingId: id }) {
             try {
                 const res = await fetch(`http://localhost:5001/api/listings/${id}`);
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'Failed to load listing');
+                if (!res.ok) throw new Error(data.error || 'Failed to load listing');
                 setListing(data);
             } catch (err) {
                 setError(err.message);
