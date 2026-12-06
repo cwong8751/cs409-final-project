@@ -6,6 +6,7 @@ import PostSuccessPage from './PostSuccess';
 import ListingDetailPage from './ListingDetail';
 import Login from './Login';
 import Register from './Register';
+import SavedPage from './Saved';
 import { AuthProvider } from './AuthContext';
 
 function AppContent() {
@@ -27,6 +28,7 @@ function AppContent() {
       {page === 'post' && (<PostListingPage onNavigate={navigate} />)}
       {page === 'post-success' && (<PostSuccessPage onNavigate={navigate} />)}
       {page === 'listing' && (<ListingDetailPage listingId={listingId} onNavigate={navigate} />)}
+      {page === 'saved' && (<SavedPage onNavigate={navigate} />)}
       {page === 'home' && (
         <div>
           <h1>Welcome to UIUC Sublease</h1>
