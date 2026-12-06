@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import './ListingDetail.css';
-import { useParams } from 'react-router-dom';
 
 const formatDate = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC' });
 
-function ListingDetailPage() {
-    const { id } = useParams();
+function ListingDetailPage({ listingId: id }) {
     const [listing, setListing] = useState(null);
     const [error, setError] = useState('');
 

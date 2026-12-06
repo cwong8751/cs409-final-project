@@ -1,6 +1,5 @@
 import React from "react";
 import './TopBar.css';
-import {Link} from 'react-router-dom'
 import { useAuth } from './AuthContext';
 
 function TopBar({ onNavigate }) {
@@ -18,7 +17,11 @@ function TopBar({ onNavigate }) {
                     <li>Search</li>
                     <li>Browse</li>
                     <li>Saved</li>
-                    <li><Link to="/post">Post</Link></li>
+                    <li>
+                        <button type="button" onClick={() => onNavigate('post')}>
+                            Post
+                        </button>
+                    </li>
                     <li>Messages</li>
 
                     {user ? (

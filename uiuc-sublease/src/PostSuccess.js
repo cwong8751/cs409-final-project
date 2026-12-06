@@ -4,11 +4,11 @@ import { IoIosLink } from "react-icons/io";
 import { IoLogoInstagram } from "react-icons/io5";
 import { MdOutlineEmail } from "react-icons/md";
 
-function PostSuccessPage() {
+function PostSuccessPage({ onNavigate }) {
     return (
         <div className='post-succeed-container'>
             <h1>Your listing has been posted!</h1>
-            <button>Back to home</button>
+            <button type="button" onClick={() => onNavigate('home')}>Back to home</button>
 
             <h3>Share it to your friends</h3>
             <div className='share-listing-container'>
