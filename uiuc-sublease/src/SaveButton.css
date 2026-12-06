@@ -1,0 +1,30 @@
+.save-button-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.save-button {
+  padding: 6px 12px;
+  border: 2px solid #13294b;
+  border-radius: 6px;
+  background: white;
+  color: #13294b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-button-active {
+  background-color: #13294b;
+  color: white;
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.save-button-error {
+  color: #c62828;
+  font-size: 14px;
+}
