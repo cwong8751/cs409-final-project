@@ -48,3 +48,17 @@
 .saved-error {
   color: #c62828;
 }
+
+.saved-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.saved-sort select {
+  padding: 6px 10px;
+  border: 2px solid #13294b;
+  border-radius: 6px;
+  color: #13294b;
+}

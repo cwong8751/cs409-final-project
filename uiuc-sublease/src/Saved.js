@@ -9,8 +9,8 @@ function SavedPage({ onNavigate }) {
   const [saved, setSaved] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [sortBy, setSortBy] = useState('newest')
 
-  // load saved listings when the page opens (and again if the token changes)
   useEffect(() => {
     if (!token) return;
     fetch(API, { headers: { Authorization: `Bearer ${token}` } })
@@ -28,7 +28,7 @@ function SavedPage({ onNavigate }) {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
     });
-    // 404 = it was already gone, so remove it from the screen either way
+
     if (res.ok || res.status === 404) {
       setSaved((prev) => prev.filter((s) => s.listing._id !== listingId));
     } else {
@@ -56,16 +56,35 @@ function SavedPage({ onNavigate }) {
     );
   }
 
+  const sorted = [...saved].sort((a, b) => {
+    if (sortBy === 'rent-low') return a.listing.monthlyRent - b.listing.monthlyRent;
+    if (sortBy === 'rent-high') return b.listing.monthlyRent - a.listing.monthlyRent;
+    if (sortBy === 'oldest') return new Date(a.savedAt) - new Date(b.savedAt);
+    return new Date(b.savedAt) - new Date(a.savedAt); 
+  });
+
   return (
     <div className="saved-container">
       <h1>Saved Listings</h1>
       {error && <p className="saved-error">{error}</p>}
 
+      {saved.length > 1 && (
+        <div className="saved-sort">
+          <label htmlFor="saved-sort">Sort by</label>
+          <select id="saved-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            <option value="newest">Recently saved</option>
+            <option value="oldest">Oldest saved</option>
+            <option value="rent-low">Rent: low to high</option>
+            <option value="rent-high">Rent: high to low</option>
+          </select>
+        </div>
+      )}
+
       {saved.length === 0 ? (
         <p>You haven't saved any listings yet. Save a listing while browsing and it will show up here.</p>
       ) : (
         <div className="saved-cards">
-          {saved.map((s) => (
+          {sorted.map((s) => (
             <div key={s.listing._id} className="saved-card">
               {s.listing.images?.[0] && (
                 <img src={s.listing.images[0].url} alt={s.listing.title} />
