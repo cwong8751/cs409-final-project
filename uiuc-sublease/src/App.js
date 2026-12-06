@@ -5,6 +5,7 @@ import PostListingPage from './PostListing';
 import TopBar from './TopBar';
 import Login from './Login';
 import Register from './Register';
+import SavedPage from './Saved';
 import { AuthProvider } from './AuthContext';
 
 function AppContent() {
@@ -15,6 +16,7 @@ function AppContent() {
 
       {page === 'login' && (<Login onNavigate={setPage} />)}
       {page === 'register' && (<Register onNavigate={setPage} />)}
+      {page === 'saved' && (<SavedPage onNavigate={setPage} />)}
       {page === 'home' && (
         <div>
           <h1>Welcome to UIUC Sublease</h1>

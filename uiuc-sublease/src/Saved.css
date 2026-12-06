@@ -1,0 +1,50 @@
+.saved-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #13294b;
+}
+
+.saved-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.saved-card {
+  border: 2px solid #13294b;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  text-align: left;
+}
+
+.saved-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.saved-card-body {
+  padding: 12px;
+}
+
+.saved-address,
+.saved-notes {
+  color: #666;
+  font-size: 14px;
+}
+
+.saved-container button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  background-color: #13294b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.saved-error {
+  color: #c62828;
+}
