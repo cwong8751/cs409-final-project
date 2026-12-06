@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import logo from './logo.svg';
 import './App.css';
 import PostListingPage from './PostListing';
 import TopBar from './TopBar';
-import { BrowserRouter, Routes, Route } from "react-router-dom"
 import PostSuccessPage from './PostSuccess';
 import ListingDetailPage from './ListingDetail';
 import Login from './Login';
@@ -12,12 +10,23 @@ import { AuthProvider } from './AuthContext';
 
 function AppContent() {
   const [page, setPage] = useState('home');
+  const [listingId, setListingId] = useState(null);
+
+  // onNavigate('listing', id) opens a listing; other pages ignore the id
+  function navigate(nextPage, id) {
+    if (id !== undefined) setListingId(id);
+    setPage(nextPage);
+  }
+
   return (
     <div className="App">
-      <TopBar onNavigate={setPage} />
+      <TopBar onNavigate={navigate} />
 
-      {page === 'login' && (<Login onNavigate={setPage} />)}
-      {page === 'register' && (<Register onNavigate={setPage} />)}
+      {page === 'login' && (<Login onNavigate={navigate} />)}
+      {page === 'register' && (<Register onNavigate={navigate} />)}
+      {page === 'post' && (<PostListingPage onNavigate={navigate} />)}
+      {page === 'post-success' && (<PostSuccessPage onNavigate={navigate} />)}
+      {page === 'listing' && (<ListingDetailPage listingId={listingId} onNavigate={navigate} />)}
       {page === 'home' && (
         <div>
           <h1>Welcome to UIUC Sublease</h1>

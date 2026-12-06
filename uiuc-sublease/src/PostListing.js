@@ -1,9 +1,8 @@
 import React from "react";
 import { useState } from "react";
 import './PostListing.css';
-import { useNavigate } from "react-router-dom";
 
-function PostListingPage() {
+function PostListingPage({ onNavigate }) {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [location, setLocation] = useState("");
@@ -14,8 +13,6 @@ function PostListingPage() {
     const [availabilityTo, setAvailabilityTo] = useState();
     const [availabilityFrom, setAvailabilityFrom] = useState();
     const [images, setImages] = useState([]);
-
-    const navigate = useNavigate();
 
     // create new listing 
     async function createNewListing(e) {
@@ -56,8 +53,7 @@ function PostListingPage() {
                 alert("server error: " + result.status);
             }
             else {
-                alert("Listing posted!");
-                navigate("/");
+                onNavigate('post-success');
             }
         }
         catch (error) {
