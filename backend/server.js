@@ -20,6 +20,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/messages', requireAuth, messageRoutes);
 app.use('/api/saved', requireAuth, savedRoutes);
 
+
 async function startServer() {
   try {
     if (!process.env.MONGODB_URL || !process.env.JWT_SECRET) {
