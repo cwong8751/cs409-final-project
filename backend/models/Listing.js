@@ -53,6 +53,19 @@ const ListingSchema = new Schema(
       type: Number,
       min: 0,
     },
+    maxTenants: {
+      type: Number,
+      min: 1,
+    },
+    distanceFromCampus: {
+      type: Number, // miles from the Main Quad
+      min: 0,
+    },
+    genderPreference: {
+      type: String,
+      enum: ['any', 'women', 'men', 'coed'],
+      default: 'any',
+    },
     address: {
       type: String,
       required: true 

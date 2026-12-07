@@ -1,17 +1,24 @@
 import React, { useState, useEffect } from "react";
 import './Browse.css';
 
+const GENDER_OPTIONS = [{value: "any", label: 'Any' },
+                        {value: "women", label: "Women only"},
+                        {value: "men", label: "Men only"},
+                        {value: "coed", label: "Co-ed"}
+];
+
 function BrowsePage() {
     const [listings, setListings] = useState([]);
     const [rooms, setRooms] = useState("");
     const [bathrooms, setBathrooms] = useState("");
     const [start, setStart] = useState("");
     const [end, setEnd] = useState("");
-    const [gender, setGender] = useState("anyone");
+    const [gender, setGender] = useState("any");
     const [pets, setPets] = useState(false);
     const [parking, setParking] = useState(false);
     const [maxPrice, setMaxPrice] = useState("");
     const [location, setLocation] = useState("");
+    const [maxDistance, setMaxDistance] = useState("");
 
     useEffect(() => {
         fetch("http://localhost:5001/api/listings")
@@ -23,7 +30,8 @@ function BrowsePage() {
         if (bathrooms && l.bathrooms !== Number(bathrooms)) return false;
         if (start && new Date(l.availableFrom) > new Date(start)) return false;
         if (end && new Date(l.availableTo) < new Date(end)) return false;
-        if (gender !== "anyone" && l.genderPreference && l.genderPreference !== gender) return false;
+        if (gender !== "any" && l.genderPreference !== gender) return false;
+        if (maxDistance && !(l.distanceFromCampus <= Number(maxDistance))) return false;
         if (pets && !l.petFriendly) return false;
         if (parking && !l.parking) return false;
         if (maxPrice && l.monthlyRent > Number(maxPrice)) return false;
@@ -46,12 +54,21 @@ function BrowsePage() {
                 <label>End date</label>
                 <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
 
-                <label>Looking for</label>
-                <select value={gender} onChange={(e) => setGender(e.target.value)}>
-                    <option value="anyone">Anyone</option>
-                    <option value="female">Female</option>
-                    <option value="male">Male</option>
-                </select>
+                <fieldset className="browse-pills">
+                    <legend>Who it's for</legend>
+                    {GENDER_OPTIONS.map((opt) => (
+                        <label key={opt.value}>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value={opt.value}
+                                checked={gender === opt.value}
+                                onChange={() => setGender(opt.value)}
+                            />
+                            <span>{opt.label}</span>
+                        </label>
+                    ))}
+                </fieldset>
 
                 <label>
                     <input type="checkbox" checked={pets} onChange={(e) => setPets(e.target.checked)} />
@@ -68,6 +85,20 @@ function BrowsePage() {
 
                 <label>Location</label>
                 <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} />
+
+                
+                <label htmlFor="browse-distance">
+                    Max distance from campus: {maxDistance ? `${maxDistance} mi` : "Any"}
+                </label>
+                <input
+                    id="browse-distance"
+                    type="range"
+                    min="0.5"
+                    max="5"
+                    step="0.5"
+                    value={maxDistance || 5}
+                    onChange={(e) => setMaxDistance(e.target.value === "5" ? "" : e.target.value)}
+                />
             </div>
 
             <div className="browse-results">
