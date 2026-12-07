@@ -70,14 +70,14 @@ function BrowsePage() {
                     ))}
                 </fieldset>
 
-                <label>
-                    <input type="checkbox" checked={pets} onChange={(e) => setPets(e.target.checked)} />
+                <label className="checkbox-row">
                     Pet friendly
+                    <input type="checkbox" checked={pets} onChange={(e) => setPets(e.target.checked)} />
                 </label>
 
-                <label>
-                    <input type="checkbox" checked={parking} onChange={(e) => setParking(e.target.checked)} />
+                <label className="checkbox-row">
                     Parking
+                    <input type="checkbox" checked={parking} onChange={(e) => setParking(e.target.checked)} />
                 </label>
 
                 <label>Max price</label>
@@ -103,13 +103,13 @@ function BrowsePage() {
 
             <div className="browse-results">
                 <h1>Browse</h1>
-                <div className="browse-cards">
+                <div className="browse-cards" >
                     {results.map((l) => (
-                        <div key={l._id} className="browse-card">
-                        <h3>{l.title}</h3>
-                        <p>${l.monthlyRent}/mo · {l.bedrooms} rooms · {l.bathrooms} bath</p>
-                        <p>{l.address}</p>
-                    </div>
+                        <div key={l._id} className="browse-card" onClick={() => onNavigate("listing", l._id)}>
+                            <h3>{l.title}</h3>
+                            <p>${l.monthlyRent}/mo · {l.bedrooms} rooms · {l.bathrooms} bath</p>
+                            <p>{l.address}</p>
+                        </div>
                     ))}
                 </div>
             </div>

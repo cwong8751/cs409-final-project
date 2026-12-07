@@ -1,0 +1,12 @@
+.welcome-container {
+    padding-bottom: 1.5%;
+    padding-top: 1.5%;
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.button-container {
+    display: flex;;
+    flex-direction: row;
+    gap: 20px;
+}

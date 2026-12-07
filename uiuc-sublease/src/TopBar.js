@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import './TopBar.css';
 import { useAuth } from './AuthContext';
 
@@ -23,46 +23,46 @@ function TopBar({ onNavigate }) {
                         <button type="button" onClick={() => onNavigate('browse')}>
                             Browse
                         </button>
-                    </li>      
-                    <li>
-                        <button type="button" onClick={() => onNavigate('saved')}>
-                            Saved
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" onClick={() => onNavigate('post')}>
-                            Post
-                        </button>
                     </li>
                     <li>Messages</li>
 
                     {user ? (
                         <>
-                        <li>Hello, {user.firstName}</li>
-                        <li>
-                            <button type="button" onClick={handleLogout}>
-                                Log Out
-                            </button>
-                        </li>
+                            <li>
+                                <button type="button" onClick={() => onNavigate('saved')}>
+                                    Saved
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" onClick={() => onNavigate('post')}>
+                                    Post
+                                </button>
+                            </li>
+                            <li>Hello, {user.firstName}</li>
+                            <li>
+                                <button type="button" onClick={handleLogout}>
+                                    Log Out
+                                </button>
+                            </li>
                         </>
                     ) : (
                         <>
-                        <li>
-                            <button
-                                type="button"
-                                onClick={() => onNavigate('login')}
-                            >
-                                Log In
-                            </button>
-                        </li>
-                        <li>
-                            <button
-                                type="button"
-                                onClick={() => onNavigate('register')}
-                            >
-                                Sign Up
-                            </button>
-                        </li>
+                            <li>
+                                <button
+                                    type="button"
+                                    onClick={() => onNavigate('login')}
+                                >
+                                    Log In
+                                </button>
+                            </li>
+                            <li>
+                                <button
+                                    type="button"
+                                    onClick={() => onNavigate('register')}
+                                >
+                                    Sign Up
+                                </button>
+                            </li>
                         </>
                     )}
                 </ul>

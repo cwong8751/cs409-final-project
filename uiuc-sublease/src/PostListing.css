@@ -3,6 +3,10 @@ form {
     flex-direction: column;
 }
 
+input {
+    width: 100%;
+}
+
 .post-listing-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -32,3 +36,38 @@ form {
     font-weight: bold;
 }
 
+.image-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 200px);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.image-preview {
+    position: relative;
+}
+
+.image-preview img {
+    width: 200px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.image-preview button {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    border: none;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 12px;
+}
+
+
+form > button[type="submit"] {
+    align-self: flex-end;
+    margin-top: 20px;
+}

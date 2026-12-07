@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import './Search.css';
 
-function SearchPage() {
+function SearchPage({ onNavigate }) {
     const [query, setQuery] = useState("");
     const [listings, setListings] = useState([]);
 
@@ -10,31 +10,31 @@ function SearchPage() {
             .then((res) => res.json())
             .then((data) => setListings(data.data));
     }, []);
-    
+
     const results = listings.filter((l) =>
         (l.title + " " + l.address).toLowerCase().includes(query.toLowerCase())
     );
     return (
         <div className="search-container">
-        <h1>Search</h1>
-        <input
-            type="text"
-            className="search-input"
-            placeholder="Search listings"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-        />
+            <h1>Search</h1>
+            <input
+                type="text"
+                className="search-input"
+                placeholder="Search listings"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+            />
 
-        <div className="search-results">
-            {results.map((l) => (
-                <div key={l._id} className="search-card">
-                <h3>{l.title}</h3>
-                <p>${l.monthlyRent}/mo</p>
-                <p>{l.address}</p>
+            <div className="search-results">
+                {results.map((l) => (
+                    <div key={l._id} className="search-card" onClick={() => onNavigate("listing", l._id)}>
+                        <h3>{l.title}</h3>
+                        <p>${l.monthlyRent}/mo</p>
+                        <p>{l.address}</p>
+                    </div>
+                ))}
             </div>
-            ))}
         </div>
-    </div>
     );
 }
 

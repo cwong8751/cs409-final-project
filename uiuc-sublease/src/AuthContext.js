@@ -17,8 +17,12 @@ export function AuthProvider({ children }) {
     setToken(null);
   }
 
+  function isUserLoggedIn() {
+    return user !== null;
+  }
+
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    <AuthContext.Provider value={{ user, token, login, logout, isUserLoggedIn }}>
       {children}
     </AuthContext.Provider>
   );
