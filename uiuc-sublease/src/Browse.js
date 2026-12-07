@@ -16,7 +16,7 @@ function BrowsePage() {
     useEffect(() => {
         fetch("http://localhost:5001/api/listings")
             .then((res) => res.json())
-            .then((data) => setListings(data));
+            .then((data) => setListings(data.data));
     }, []);
     const results = listings.filter((l) => {
         if (rooms && l.bedrooms !== Number(rooms)) return false;

@@ -7,7 +7,6 @@ const cors = require('cors');
 const listingRoutes = require("./routes/Listings");
 const authRoutes = require('./routes/auth');
 const messageRoutes = require('./routes/messages');
-const listingRoutes = require('./routes/listings');
 const requireAuth = require('./middleware/auth');
 const savedRoutes = require('./routes/saved');
 
