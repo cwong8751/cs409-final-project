@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import './PostListing.css';
 import { useAuth } from './AuthContext';
@@ -16,6 +16,18 @@ function PostListingPage({ onNavigate }) {
     const [availabilityFrom, setAvailabilityFrom] = useState();
     const [images, setImages] = useState([]);
     const { user, token } = useAuth();
+    const [userUploadImagePreviews, setUserUploadImagePreviews] = useState([]);
+
+    useEffect(() => {
+        const urls = images.map((file) => URL.createObjectURL(file));
+        setUserUploadImagePreviews(urls);
+
+        return () => urls.forEach((url) => URL.revokeObjectURL(url));
+    }, [images]);
+
+    function removeImage(index) {
+        setImages((prev) => prev.filter((_, i) => i !== index));
+    }
 
     // create new listing 
     async function createNewListing(e) {
@@ -80,6 +92,7 @@ function PostListingPage({ onNavigate }) {
     return (
         <div className="post-listing-container">
             <form onSubmit={createNewListing}>
+                <h1>Post a new listing</h1>
                 <div className="post-listing-form">
                     <div className="post-listing-left">
                         <div className="individual-listing-container">
@@ -118,24 +131,38 @@ function PostListingPage({ onNavigate }) {
                         </div>
 
                         <div className="individual-listing-container">
-                            <label>Availability</label>
-                            <input required type="datetime-local" value={availabilityFrom} onChange={(e) => setAvailabilityFrom(e.target.value)}></input>
-                            <input required type="datetime-local" value={availabilityTo} onChange={(e) => setAvailabilityTo(e.target.value)}></input>
+                            <label>Availability From</label>
+                            <input required type="month" value={availabilityFrom} onChange={(e) => setAvailabilityFrom(e.target.value)}></input>
                         </div>
 
+                        <div className="individual-listing-container">
+                            <label>Availability To</label>
+                            <input required type="month" value={availabilityTo} onChange={(e) => setAvailabilityTo(e.target.value)}></input>
+                        </div>
                     </div>
 
                     <div>
-                        <input type="file" accept="image/*" multiple onChange={(e) => {
-                            const files = Array.from(e.target.files);
-                            if (files.length > 9) {
-                                alert("you can only upload 9 pictures per listing");
-                                e.target.value = "";
-                                setImages([]);
-                                return;
-                            }
-                            setImages(files);
-                        }}></input>
+                        <div className="individual-listing-container">
+                            <label>Listing images</label>
+                            <input type="file" accept="image/*" multiple onChange={(e) => {
+                                const files = Array.from(e.target.files);
+                                if (files.length > 9) {
+                                    alert("you can only upload 9 pictures per listing");
+                                    e.target.value = "";
+                                    setImages([]);
+                                    return;
+                                }
+                                setImages(files);
+                            }}></input>
+                        </div>
+                        <div className="image-preview-grid">
+                            {userUploadImagePreviews.map((src, i) => (
+                                <div className="image-preview" key={src}>
+                                    <img src={src} alt={`Preview ${i + 1}`} />
+                                    <button type="button" onClick={() => removeImage(i)}>Remove</button>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
 

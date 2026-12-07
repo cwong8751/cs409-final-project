@@ -10,6 +10,7 @@ import PostListingPage from './PostListing';
 import { AuthProvider } from './AuthContext';
 import Search from './Search';
 import Browse from './Browse';
+import WelcomePage from './Welcome';
 
 function AppContent() {
   const [page, setPage] = useState('home');
@@ -35,10 +36,7 @@ function AppContent() {
       {page === 'saved' && (<SavedPage onNavigate={navigate} />)}
 
       {page === 'home' && (
-        <div>
-          <h1>Welcome to UIUC Sublease</h1>
-          <p>Find your next home near campus.</p>
-        </div>
+        <WelcomePage onNavigate={navigate} />
       )}
     </div>
   );
