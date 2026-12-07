@@ -38,3 +38,44 @@
   width: 220px;
   color: #13294b;
 }
+
+
+.browse-pills {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.browse-pills legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.browse-pills input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.browse-pills span {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid #13294b;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.browse-pills input:checked + span {
+  background-color: #13294b;
+  color: white;
+}
+
+.browse-pills input:focus-visible + span {
+  outline: 2px solid #13294b;
+  outline-offset: 2px;
+}
