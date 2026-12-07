@@ -1,6 +1,8 @@
 import React from "react";
 import { useState } from "react";
 import './PostListing.css';
+import { useAuth } from './AuthContext';
+import Unauthorized from './Unauthorized';
 
 function PostListingPage({ onNavigate }) {
     const [title, setTitle] = useState("");
@@ -13,12 +15,18 @@ function PostListingPage({ onNavigate }) {
     const [availabilityTo, setAvailabilityTo] = useState();
     const [availabilityFrom, setAvailabilityFrom] = useState();
     const [images, setImages] = useState([]);
+    const { user, token } = useAuth();
 
     // create new listing 
     async function createNewListing(e) {
         e.preventDefault();
 
-        // TODO: check if user is logged in 
+        // if the user is not logged in. 
+        if (!user || !token) {
+            alert("You need to be logged in to post a listing.");
+            onNavigate('login');
+            return;
+        }
 
         // error check 
         if (title === "" || description === "" || location === "" || squareFeet === "" || availabilityFrom === null || availabilityTo === null) {
@@ -28,7 +36,6 @@ function PostListingPage({ onNavigate }) {
 
         // build json object
         const formData = new FormData();
-        formData.append("lister", "6b11daa5f414649b3d54cb1a"); // TODO: change when auth comes in. this is a temporary generated id. 
         formData.append("title", title);
         formData.append("description", description);
         formData.append("address", location);
@@ -44,13 +51,18 @@ function PostListingPage({ onNavigate }) {
         try {
             const result = await fetch("http://localhost:5001/api/listings", {
                 method: "POST",
+                headers: { Authorization: `Bearer ${token}` },
                 body: formData,
             });
 
-            if (!result.ok) {
+            if (result.status === 401) {
+                alert("Your session has expired. Please log in again.");
+                onNavigate('login');
+            }
+            else if (!result.ok) {
                 const data = await result.json();
                 console.log(data);
-                alert("server error: " + result.status);
+                alert("server error: " + (data.error || result.status));
             }
             else {
                 onNavigate('post-success');
@@ -59,6 +71,10 @@ function PostListingPage({ onNavigate }) {
         catch (error) {
             alert("failed to post your listing: " + error);
         }
+    }
+
+    if (!user) {
+        return <Unauthorized onNavigate={onNavigate} message="You need to be logged in to post a listing." />;
     }
 
     return (
