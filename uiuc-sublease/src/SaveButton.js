@@ -10,7 +10,8 @@ function SaveButton({ listingId, initiallySaved = false, onNavigate }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  async function handleClick() {
+  async function handleClick(e) {
+    e.stopPropagation();
     // not logged in: send them to the login page instead of failing silently
     if (!token) {
       if (onNavigate) onNavigate('login');
