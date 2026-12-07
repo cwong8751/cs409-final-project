@@ -45,25 +45,42 @@
   color: #13294b;
 }
 
-.browse-filters input[type="checkbox"] {
-  width: auto;
+.browse-pills {
+  border: none;
+  padding: 0;
   margin: 0;
-}
-
-.checkbox-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.browse-filters select {
-  box-sizing: content-box;
-  border-radius: 24px;
-  background-color: transparent;
-  border: 2px solid #E1E3E7;
-  padding: 4px 8px;
-  color: #6B7380;
-  font-size: 1.2em;
-  font-family: inherit;
-  appearance: none;
+.browse-pills legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.browse-pills input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.browse-pills span {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid #13294b;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.browse-pills input:checked + span {
+  background-color: #13294b;
+  color: white;
+}
+
+.browse-pills input:focus-visible + span {
+  outline: 2px solid #13294b;
+  outline-offset: 2px;
 }
