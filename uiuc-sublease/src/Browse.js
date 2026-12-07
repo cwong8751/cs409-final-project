@@ -7,7 +7,7 @@ const GENDER_OPTIONS = [{value: "any", label: 'Any' },
                         {value: "coed", label: "Co-ed"}
 ];
 
-function BrowsePage() {
+function BrowsePage({onNavigate}) {
     const [listings, setListings] = useState([]);
     const [rooms, setRooms] = useState("");
     const [bathrooms, setBathrooms] = useState("");
