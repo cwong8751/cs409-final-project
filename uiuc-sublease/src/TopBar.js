@@ -14,8 +14,16 @@ function TopBar({ onNavigate }) {
             <nav>
                 <ul>
                     <li>UIUC Sublease</li>
-                    <li>Search</li>
-                    <li>Browse</li>
+                    <li>
+                        <button type="button" onClick={() => onNavigate('search')}>
+                            Search
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" onClick={() => onNavigate('browse')}>
+                            Browse
+                        </button>
+                    </li>      
                     <li>
                         <button type="button" onClick={() => onNavigate('saved')}>
                             Saved

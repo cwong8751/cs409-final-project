@@ -1,0 +1,21 @@
+.unauthorized-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.unauthorized-container h1 {
+    color: #13294b;
+    margin-bottom: 8px;
+}
+
+.unauthorized-container p {
+    color: #666;
+}
+
+.unauthorized-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
