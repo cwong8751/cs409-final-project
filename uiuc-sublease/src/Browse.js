@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { useAuth } from './AuthContext';
 import './Browse.css';
 import SaveButton from './SaveButton';
-import { useAuth } from './AuthContext';
 
 const GENDER_OPTIONS = [{value: "any", label: 'Any' },
                         {value: "women", label: "Women only"},
@@ -10,6 +10,7 @@ const GENDER_OPTIONS = [{value: "any", label: 'Any' },
 ];
 
 function BrowsePage({onNavigate}) {
+    const { user } = useAuth();
     const [listings, setListings] = useState([]);
     const [rooms, setRooms] = useState("");
     const [bathrooms, setBathrooms] = useState("");
@@ -121,13 +122,33 @@ function BrowsePage({onNavigate}) {
             <div className="browse-results">
                 <h1>Browse</h1>
                 <div className="browse-cards" >
-                    {results.map((l) => (
-                        <div key={l._id} className="browse-card" onClick={() => onNavigate("listing", l._id)}>
-                            <h3>{l.title}</h3>
-                            <p>${l.monthlyRent}/mo · {l.bedrooms} rooms · {l.bathrooms} bath</p>
-                            <p>{l.address}</p>
-                            <SaveButton listingId={l._id} initiallySaved={savedIds.has(l._id)} onNavigate={onNavigate} />                        </div>
-                    ))}
+                    {results.map((l) => {
+                        const listerId = l.lister?._id || l.lister;
+                        const isOwnListing =
+                            user && String(user._id || user.id) === String(listerId);
+
+                        return (
+                            <div
+                                key={l._id}
+                                className={`browse-card ${isOwnListing ? 'own-listing' : ''}`}
+                                onClick={() => onNavigate("listing", l._id)}
+                            >
+                                {isOwnListing && (
+                                    <span className="own-listing-badge">Your Listing</span>
+                                )}
+
+                                <h3>{l.title}</h3>
+                                <p>${l.monthlyRent}/mo · {l.bedrooms} rooms · {l.bathrooms} bath</p>
+                                <p>{l.address}</p>
+
+                                <SaveButton
+                                    listingId={l._id}
+                                    initiallySaved={savedIds.has(l._id)}
+                                    onNavigate={onNavigate}
+                                />
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
         </div>
