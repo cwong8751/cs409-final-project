@@ -2,7 +2,7 @@ import './Welcome.css';
 import { useAuth } from './AuthContext';
 
 function WelcomePage({ onNavigate }) {
-    const { user, logout, isUserLoggedIn } = useAuth();
+    const { user } = useAuth();
 
     return (
         <div className='welcome-container'>

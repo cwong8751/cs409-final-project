@@ -120,6 +120,8 @@ function Messages({ initialConversation, onNavigate }) {
       });
 
     return () => { cancelled = true; };
+    // citation https://react.dev/reference/eslint-plugin-react-hooks/lints/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected?.listingId]);
 
   // fetch messages in selected convo
@@ -146,6 +148,7 @@ function Messages({ initialConversation, onNavigate }) {
       });
 
     return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected?.listingId, selected?.otherUserId, token]);
 
   // marks received messages as read after opening
@@ -194,7 +197,8 @@ function Messages({ initialConversation, onNavigate }) {
     markAsRead();
 
     return () => { cancelled = true; };
-    }, [selected?.listingId, selected?.otherUserId, token, myId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selected,selected?.listingId, selected?.otherUserId, token, myId]);
 
 async function sendMessage(e) {
     e.preventDefault();
