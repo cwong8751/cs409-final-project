@@ -3,6 +3,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Message = require('../models/Message');
 const Listing = require('../models/Listing');
+const User = require('../models/User');
 
 const router = express.Router();
 
@@ -46,6 +47,13 @@ router.post('/', async (req, res) => {
         error: 'Conversation must include the lister',
       });
     }
+    const receiver = await User.findById(receiverId);
+
+    if (!receiver) {
+      return res.status(404).json({
+        error: 'Receiver not found'
+      });
+    }
 
     const message = await Message.create({
       listing: listingId,
@@ -54,7 +62,11 @@ router.post('/', async (req, res) => {
       content: content.trim(),
     });
 
+    await message.populate('sender', 'firstName lastName');
+    await message.populate('receiver', 'firstName lastName');
+    await message.populate('listing', 'title');
     res.status(201).json(message);
+
   } catch (error) {
     res.status(500).json({
       error: 'Failed to send message',
@@ -119,5 +131,36 @@ router.get(
     }
   }
 );
+
+router.patch('/conversation/:listingId/:otherUserId/read', async (req, res) => {
+  try {
+    const { listingId, otherUserId } = req.params;
+
+    if (
+      !mongoose.isValidObjectId(listingId) ||
+      !mongoose.isValidObjectId(otherUserId)
+    ) {
+      return res.status(400).json({
+        error: 'Invalid conversation information'
+      });
+    }
+
+    const result = await Message.updateMany(
+      {
+        listing: listingId,
+        sender: otherUserId,
+        receiver: req.user._id,
+        read: false
+      },
+      { $set: { read: true } }
+    );
+
+    res.json({ markedRead: result.modifiedCount });
+  } catch (error) {
+    res.status(500).json({
+      error: 'Failed to mark messages as read'
+    });
+  }
+});
 
 module.exports = router;
