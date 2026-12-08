@@ -1,3 +1,9 @@
+@media (max-width: 640px) {
+  .saved-container { padding: 12px; }
+  .saved-cards { grid-template-columns: 1fr; }
+  .saved-sort { flex-wrap: wrap; }
+}
+
 .saved-container {
   max-width: 1000px;
   margin: 0 auto;

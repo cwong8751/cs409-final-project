@@ -1,3 +1,9 @@
+@media (max-width: 640px) {
+    .listing-detail-grid { grid-template-columns: 1fr; }
+    .listing-detail-image-grid { grid-template-columns: repeat(2, 1fr); }
+    .listing-detail-container table { display: block; overflow-x: auto; }
+  }
+
 .listing-detail-container {
     padding-left: 4%;
     padding-right: 4%;

@@ -10,3 +10,8 @@
     flex-direction: row;
     gap: 20px;
 }
+
+@media (max-width: 640px) {
+    .button-container { flex-direction: column; }
+    .button-container button { width: 100%; }
+  }

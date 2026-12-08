@@ -1,3 +1,15 @@
+@media (max-width: 1024px) {
+  .browse-filters { width: 28%; }
+}
+
+@media (max-width: 640px) {
+  .browse-container { flex-direction: column; padding: 12px; }
+  .browse-filters { width: auto; }
+  .browse-filters input { width: 100%; }
+  .browse-cards { flex-direction: column; }
+  .browse-card { width: auto; }
+}
+
 .browse-container {
   display: flex;
   gap: 24px;
