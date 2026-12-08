@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import './SaveButton.css';
 
@@ -9,6 +9,11 @@ function SaveButton({ listingId, initiallySaved = false, onNavigate }) {
   const [saved, setSaved] = useState(initiallySaved);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  // the page may learn the saved state after this button first renders
+  useEffect(() => {
+    setSaved(initiallySaved);
+  }, [initiallySaved]);
 
   async function handleClick(e) {
     e.stopPropagation();
