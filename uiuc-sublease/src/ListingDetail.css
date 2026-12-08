@@ -35,3 +35,25 @@ th {
     aspect-ratio: 1/1;
     object-fit: cover;
 }
+
+.listing-detail-container > button {
+  display: inline-block;
+  width: auto;
+  padding: 12px 22px;
+  margin-top: 20px;
+  background-color: #13294b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.own-listing-label {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-top: 16px;
+  background: #edf2f8;
+  color: #13294b;
+  border-radius: 6px;
+  font-weight: 600;
+}

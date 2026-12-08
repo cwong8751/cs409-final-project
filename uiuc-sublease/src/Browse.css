@@ -84,3 +84,19 @@
   outline: 2px solid #13294b;
   outline-offset: 2px;
 }
+
+.browse-card.own-listing {
+    background-color: #edf2f8;
+    border: 1px solid #b8c9dd;
+}
+
+.own-listing-badge {
+    display: inline-block;
+    background-color: #13294b;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}

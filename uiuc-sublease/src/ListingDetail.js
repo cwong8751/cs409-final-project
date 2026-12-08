@@ -1,11 +1,40 @@
 import { useEffect, useState } from 'react';
+import { useAuth } from './AuthContext';
 import './ListingDetail.css';
 
 const formatDate = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC' });
 
-function ListingDetailPage({ listingId: id }) {
+function ListingDetailPage({ listingId: id, onNavigate }) {
     const [listing, setListing] = useState(null);
     const [error, setError] = useState('');
+
+    const { user } = useAuth();
+
+    function handleMessageSeller() {
+        if (!user) {
+            onNavigate('login');
+            return;
+        }
+
+        if (!listing?.data?.lister) {
+            setError('Unable to identify the listing owner.');
+            return;
+        }
+
+        const listerId =
+            typeof listing.data.lister === 'object'
+            ? listing.data.lister._id
+            : listing.data.lister;
+
+        if (String(listerId) === String(user.id)) {
+            return;
+        }
+
+        onNavigate('messages', {
+            listingId: id,
+            otherUserId: listerId,
+        });
+    }
 
     useEffect(() => {
         setListing(null);
@@ -27,6 +56,11 @@ function ListingDetailPage({ listingId: id }) {
 
     if (error) return <p>{error}</p>;
     if (!listing) return <p>Loading...</p>;
+
+    const listerId = typeof listing.data.lister === 'object' ? listing.data.lister?._id
+        : listing.data.lister;
+
+    const isOwnListing = user && String(user._id || user.id) === String(listerId);
 
     return (
         <div className='listing-detail-container'>
@@ -81,7 +115,13 @@ function ListingDetailPage({ listingId: id }) {
                 </div>
             </div>
 
-            <button>Message the Seller</button>
+            {isOwnListing ? (
+                <span className="own-listing-label">Your Listing</span>
+                ) : (
+                <button type="button" onClick={handleMessageSeller}>
+                    Message the Seller
+                </button>
+            )}
         </div>
     )
 }

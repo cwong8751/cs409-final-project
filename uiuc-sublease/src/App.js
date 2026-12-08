@@ -11,14 +11,22 @@ import { AuthProvider } from './AuthContext';
 import Search from './Search';
 import Browse from './Browse';
 import WelcomePage from './Welcome';
+import Messages from './Messages';
 
 function AppContent() {
   const [page, setPage] = useState('home');
   const [listingId, setListingId] = useState(null);
+  const [messageTarget, setMessageTarget] = useState(null);
 
   // onNavigate('listing', id) opens a listing; other pages ignore the id
-  function navigate(nextPage, id) {
-    if (id !== undefined) setListingId(id);
+  function navigate(nextPage, data) {
+    if (nextPage === 'listing' && data !== undefined) {
+      setListingId(data);
+    }
+
+    if (nextPage === 'messages') {
+      setMessageTarget(data || null);
+    }
     setPage(nextPage);
   }
 
@@ -33,6 +41,7 @@ function AppContent() {
       {page === 'post' && (<PostListingPage onNavigate={navigate} />)}
       {page === 'post-success' && (<PostSuccessPage onNavigate={navigate} />)}
       {page === 'listing' && (<ListingDetailPage listingId={listingId} onNavigate={navigate} />)}
+      {page === 'messages' && (<Messages initialConversation={messageTarget} onNavigate={navigate}/>)}
       {page === 'saved' && (<SavedPage onNavigate={navigate} />)}
 
       {page === 'home' && (

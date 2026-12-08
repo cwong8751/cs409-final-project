@@ -1,0 +1,262 @@
+
+.messages-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.messages-container h1 {
+  color: #13294b;
+  margin-bottom: 24px;
+}
+
+.messages-empty {
+  max-width: 520px;
+  margin: 70px auto;
+  padding: 35px;
+  text-align: center;
+}
+
+.messages-empty h2,
+.conversation-empty h3 {
+  color: #13294b;
+  margin-bottom: 12px;
+}
+
+.messages-empty p,
+.conversation-empty p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.messages-empty button {
+  margin-top: 15px;
+  padding: 12px 24px;
+  background: #13294b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.messages-layout {
+  display: flex;
+  min-height: 560px;
+  height: 70vh;
+  max-height: 750px;
+  border: 1px solid #e1e3e7;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+
+.messages-sidebar {
+  width: 30%;
+  min-width: 220px;
+  border-right: 1px solid #e1e3e7;
+  overflow-y: auto;
+}
+
+.messages-sidebar h3 {
+  padding: 20px;
+  margin: 0;
+  font-size: 16px;
+  color: #13294b;
+  border-bottom: 1px solid #eee;
+}
+
+.conversation-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 18px;
+  gap: 6px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+  background: #f0f4f9;
+}
+
+.conversation-item strong {
+  color: #13294b;
+}
+
+.conversation-item span,
+.conversation-item small {
+  color: #666;
+}
+
+.messages-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages-listing {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px;
+  border-bottom: 1px solid #e1e3e7;
+}
+
+.messages-listing img {
+  width: 140px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.messages-listing h2 {
+  font-size: 18px;
+  color: #13294b;
+  margin: 0 0 8px;
+}
+
+.messages-listing p {
+  margin: 4px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.messages-listing .messages-description {
+  max-height: 65px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.messages-listing small {
+  display: block;
+  margin-top: 10px;
+  color: #777;
+}
+
+.messages-history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conversation-empty {
+  margin: auto;
+  padding: 30px;
+  max-width: 350px;
+  text-align: center;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message-bubble.mine {
+  align-self: flex-end;
+  background: #13294b;
+  color: white;
+}
+
+.message-bubble.theirs {
+  align-self: flex-start;
+  background: #edf0f4;
+  color: #222;
+}
+
+.messages-compose {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border-top: 1px solid #e1e3e7;
+  box-sizing: border-box;
+  width: 100%; 
+  min-width: 0;
+}
+
+.messages-compose input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.messages-compose button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #13294b;
+  color: white;
+  cursor: pointer;
+}
+
+.messages-compose button:disabled {
+  opacity: 0.6;
+}
+
+.messages-error {
+  color: #c62828;
+}
+
+@media (max-width: 650px) {
+  .messages-layout {
+    height: 70vh;
+  }
+
+  .messages-sidebar {
+    min-width: 120px;
+    width: 35%;
+  }
+
+  .messages-listing {
+    flex-direction: column;
+  }
+
+  .messages-listing img {
+    width: 100%;
+    height: 100px;
+  }
+}
+
+.conversation-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.conversation-item.unread {
+  background-color: #f4f7fc;
+}
+
+.conversation-item.unread strong,
+.conversation-item.unread small {
+  font-weight: 700;
+  color: #13294b;
+}
+
+.unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #e84a27;
+  flex-shrink: 0;
+}
