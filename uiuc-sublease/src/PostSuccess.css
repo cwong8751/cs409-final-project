@@ -47,3 +47,26 @@ button {
 h1 {
     margin-bottom: 30px;
 }
+.share-item-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.share-item:focus-visible .share-icon-border,
+.share-item:hover .share-icon-border {
+    border-color: #5A6372;
+}
+
+.share-url {
+    margin-top: 24px;
+    color: #5A6372;
+    font-size: 14px;
+    word-break: break-all;
+    user-select: all;
+}
+
+.share-status {
+    min-height: 1.2em;
+    color: #2E7D32;
+    font-size: 14px;
+}

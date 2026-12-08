@@ -27,7 +27,7 @@ function BrowsePage({onNavigate}) {
 
     useEffect(() => {
         
-        fetch("http://localhost:5001/api/listings")
+        fetch(`${process.env.REACT_APP_API_URL}/api/listings`)
             .then((res) => res.json())
             .then((data) => setListings(data.data));
     }, []);
@@ -37,7 +37,7 @@ function BrowsePage({onNavigate}) {
             setSavedIds(new Set());
             return;
         }
-        fetch("http://localhost:5001/api/saved", { headers: { Authorization: `Bearer ${token}` } })
+        fetch(`${process.env.REACT_APP_API_URL}/api/saved`, { headers: { Authorization: `Bearer ${token}` } })
             .then((res) => (res.ok ? res.json() : { data: [] }))
             .then((body) => setSavedIds(new Set(body.data.map((s) => s.listing._id))))
             .catch(() => setSavedIds(new Set()));

@@ -1,5 +1,6 @@
 // cloudinary setup. 
 // for this project we use cloudinary to upload listing pictures and store these links in mongodb.
+// citation: https://cloudinary.com/documentation/getting_started_with_cloudinary_node_tutorial
 
 const cloudinary = require("cloudinary").v2;
 

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import './SaveButton.css';
 
-const API = 'http://localhost:5001/api/saved';
+const API = `${process.env.REACT_APP_API_URL}/api/saved`;
 
 function SaveButton({ listingId, initiallySaved = false, onNavigate }) {
   const { token } = useAuth();

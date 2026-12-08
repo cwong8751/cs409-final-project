@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
 import './ListingDetail.css';
+import { listingUrl, copyListingLink } from './share';
 
 const formatDate = (d) => new Date(d).toLocaleDateString('en-US', { timeZone: 'UTC' });
 
 function ListingDetailPage({ listingId: id, onNavigate }) {
     const [listing, setListing] = useState(null);
     const [error, setError] = useState('');
+    const [copied, setCopied] = useState(false);
 
     const { user } = useAuth();
 
@@ -36,13 +38,28 @@ function ListingDetailPage({ listingId: id, onNavigate }) {
         });
     }
 
+    async function handleShare() {
+        const url = listingUrl(id);
+        if (navigator.share) {
+            await navigator.share({ title: listing?.data?.title, url }).catch(() => {});
+            return;
+        }
+        try {
+            await copyListingLink(id);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.prompt('Copy this link:', url);
+        }
+    }
+
     useEffect(() => {
         setListing(null);
         setError("");
 
         async function fetchListing() {
             try {
-                const res = await fetch(`http://localhost:5001/api/listings/${id}`);
+                const res = await fetch(`${process.env.REACT_APP_API_URL}/api/listings/${id}`);
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Failed to load listing');
                 setListing(data);
@@ -110,7 +127,7 @@ function ListingDetailPage({ listingId: id, onNavigate }) {
                             <img key={img._id} src={img.url} alt={img.caption || listing.data.title} />
                         ))
                     ) : (
-                        <img src='https://placehold.co/400' alt='No photos available' />
+                        <div className='listing-detail-no-images'>This listing has no images</div>
                     )}
                 </div>
             </div>
@@ -122,6 +139,10 @@ function ListingDetailPage({ listingId: id, onNavigate }) {
                     Message the Seller
                 </button>
             )}
+
+            <button type="button" onClick={handleShare}>
+                {copied ? 'Link copied!' : 'Share'}
+            </button>
         </div>
     )
 }

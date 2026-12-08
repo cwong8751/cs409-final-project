@@ -6,7 +6,7 @@ function SearchPage({ onNavigate }) {
     const [listings, setListings] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:5001/api/listings")
+        fetch(`${process.env.REACT_APP_API_URL}/api/listings`)
             .then((res) => res.json())
             .then((data) => setListings(data.data));
     }, []);

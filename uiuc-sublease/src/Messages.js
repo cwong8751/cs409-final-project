@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
 import './Messages.css';
 
-const API = 'http://localhost:5001/api';
+const API = `${process.env.REACT_APP_API_URL}/api`;
 
 function getId(value) {
   return String(value?._id || value?.id || value || '');

@@ -30,7 +30,7 @@ function Register({ onNavigate }) {
 
     try {
       const response = await fetch(
-        'http://localhost:5001/api/auth/register',
+        `${process.env.REACT_APP_API_URL}/api/auth/register`,
         {
           method: 'POST',
           headers: {

@@ -61,7 +61,7 @@ function PostListingPage({ onNavigate }) {
 
         // call api 
         try {
-            const result = await fetch("http://localhost:5001/api/listings", {
+            const result = await fetch(`${process.env.REACT_APP_API_URL}/api/listings`, {
                 method: "POST",
                 headers: { Authorization: `Bearer ${token}` },
                 body: formData,
@@ -77,7 +77,8 @@ function PostListingPage({ onNavigate }) {
                 alert("server error: " + (data.error || result.status));
             }
             else {
-                onNavigate('post-success');
+                const created = await result.json();
+                onNavigate('post-success', { id: created._id, title: created.title });
             }
         }
         catch (error) {

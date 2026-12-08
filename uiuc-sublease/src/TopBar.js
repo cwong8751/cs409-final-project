@@ -16,7 +16,7 @@ function TopBar({ onNavigate }) {
 
         async function fetchUnreadCount() {
             try {
-                const res = await fetch('http://localhost:5001/api/messages', {
+                const res = await fetch(`${process.env.REACT_APP_API_URL}/api/messages`, {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
