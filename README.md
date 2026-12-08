@@ -26,3 +26,6 @@ You should get the ```xxxx``` part from the group chat.
 
 
 Open two terminal windows, one ```cd backend && node run server``` to start the server. One ```cd uiuc-sublease && npm run start``` to start the frontend. 
+
+# Sources
+All sources are included as inline comments in code files.

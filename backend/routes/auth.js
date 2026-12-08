@@ -6,6 +6,7 @@ const bcrypt = require('bcryptjs');
 
 const router = express.Router();
 
+// https://github.com/auth0/node-jsonwebtoken : JWT token signing instructions
 function createToken(user) {
     return jwt.sign(
         { userId: user._id.toString() },
@@ -33,6 +34,8 @@ router.post('/register', async (req, res) => {
                 error: 'Enter valid information and a password at least 8 characters long.'
             });
         }
+
+        // https://mongoosejs.com/docs/queries.html
         const normalizedEmail = email.trim().toLowerCase();
         const existingUser = await User.findOne({
             email: normalizedEmail,
@@ -100,6 +103,7 @@ router.post('/login', async (req, res) => {
             });
         }
 
+        // https://www.npmjs.com/package/bcryptjs : bcryptjs documentation
         const validPassword = await bcrypt.compare(password, user.passwordHash);
 
         if (!validPassword) {

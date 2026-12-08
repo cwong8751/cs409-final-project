@@ -8,6 +8,7 @@ const User = require('../models/User');
 const router = express.Router();
 
 // message sending
+// https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs/routes
 router.post('/', async (req, res) => {
   try {
     const { listingId, receiverId, content } = req.body;
@@ -88,6 +89,7 @@ router.get('/', async (req, res) => {
       .populate('sender', 'firstName lastName')
       .populate('receiver', 'firstName lastName')
       .populate('listing', 'title')
+      // https://mongoosejs.com/docs/api/query.html#Query.prototype.sort()
       .sort({ createdAt: -1 });
 
     res.json(messages);
