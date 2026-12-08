@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from './AuthContext';
 import './Browse.css';
+import SaveButton from './SaveButton';
 
 const GENDER_OPTIONS = [{value: "any", label: 'Any' },
                         {value: "women", label: "Women only"},
@@ -20,13 +21,28 @@ function BrowsePage({onNavigate}) {
     const [parking, setParking] = useState(false);
     const [maxPrice, setMaxPrice] = useState("");
     const [location, setLocation] = useState("");
+    const { token } = useAuth();
+    const [savedIds, setSavedIds] = useState(new Set());
     const [maxDistance, setMaxDistance] = useState("");
 
     useEffect(() => {
+        
         fetch("http://localhost:5001/api/listings")
             .then((res) => res.json())
             .then((data) => setListings(data.data));
     }, []);
+
+    useEffect(() => {
+        if (!token) {
+            setSavedIds(new Set());
+            return;
+        }
+        fetch("http://localhost:5001/api/saved", { headers: { Authorization: `Bearer ${token}` } })
+            .then((res) => (res.ok ? res.json() : { data: [] }))
+            .then((body) => setSavedIds(new Set(body.data.map((s) => s.listing._id))))
+            .catch(() => setSavedIds(new Set()));
+    }, [token]);
+
     const results = listings.filter((l) => {
         if (rooms && l.bedrooms !== Number(rooms)) return false;
         if (bathrooms && l.bathrooms !== Number(bathrooms)) return false;
@@ -120,9 +136,16 @@ function BrowsePage({onNavigate}) {
                                 {isOwnListing && (
                                     <span className="own-listing-badge">Your Listing</span>
                                 )}
+
                                 <h3>{l.title}</h3>
                                 <p>${l.monthlyRent}/mo · {l.bedrooms} rooms · {l.bathrooms} bath</p>
                                 <p>{l.address}</p>
+
+                                <SaveButton
+                                    listingId={l._id}
+                                    initiallySaved={savedIds.has(l._id)}
+                                    onNavigate={onNavigate}
+                                />
                             </div>
                         );
                     })}
